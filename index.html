@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绿色核能·核技术应用高质量发展交流会</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', 'Microsoft YaHei', sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap');
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background: #0a0e17;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                    radial-gradient(circle at 10% 20%, rgba(28, 58, 112, 0.2) 0%, transparent 20%),
+                    radial-gradient(circle at 90% 80%, rgba(28, 58, 112, 0.2) 0%, transparent 20%);
+        }
+
+        .container {
+            height: 100vh;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            scroll-behavior: smooth;
+        }
+
+        section {
+            height: 100vh;
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 5%;
+            overflow: hidden;
+        }
+
+        /* 动态网格背景 */
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                    linear-gradient(rgba(10, 25, 47, 0.8) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(10, 25, 47, 0.8) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            opacity: 0.3;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* 页面内容样式 */
+        .page-content {
+            max-width: 1000px;
+            width: 100%;
+            height: 80%;
+            background: rgba(16, 24, 39, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(64, 156, 255, 0.3);
+            overflow-y: auto;
+            position: relative;
+            animation: fadeInUp 1s ease;
+        }
+
+        .page-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #4facfe, #00f2fe);
+        }
+
+        /* 页面标题 */
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .page-title h2 {
+            font-size: 36px;
+            color: #4facfe;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(79, 172, 254, 0.5);
+            font-weight: 700;
+        }
+
+        .page-title .date {
+            font-size: 20px;
+            color: #00f2fe;
+            font-weight: 500;
+        }
+
+        /* 议程项样式 */
+        .agenda-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .agenda-item {
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.3);
+            border-radius: 12px;
+            border-left: 4px solid #4facfe;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .agenda-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(64, 156, 255, 0.1), transparent);
+            transition: left 0.7s;
+        }
+
+        .agenda-item:hover::before {
+            left: 100%;
+        }
+
+        .agenda-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            border-left: 4px solid #00f2fe;
+        }
+
+        .time {
+            font-weight: bold;
+            color: #00f2fe;
+            margin-bottom: 8px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+
+        .time i {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .activity {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        .speaker, .position {
+            font-size: 15px;
+            color: #a0aec0;
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+        }
+
+        .speaker i, .position i {
+            margin-right: 8px;
+            width: 16px;
+            text-align: center;
+            color: #4facfe;
+        }
+
+        .mark {
+            background-color: rgba(255, 193, 7, 0.1);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #ffc107;
+            border: 1px solid rgba(255, 193, 7, 0.3);
+        }
+
+        /* 指示器样式 */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #4facfe;
+            font-size: 24px;
+            animation: bounce 2s infinite;
+            opacity: 0.7;
+            transition: opacity 0.5s;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .scroll-indicator.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* 页面指示器 */
+        .page-indicator {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .page-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(79, 172, 254, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .page-dot.active {
+            background: #4facfe;
+            box-shadow: 0 0 10px rgba(79, 172, 254, 0.7);
+        }
+
+        .page-dot::after {
+            content: attr(data-date);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(16, 24, 39, 0.8);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+
+        .page-dot:hover::after {
+            opacity: 1;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .page-content {
+                padding: 20px;
+            }
+
+            .page-title h2 {
+                font-size: 28px;
+            }
+
+            .page-title .date {
+                font-size: 16px;
+            }
+
+            .agenda-item {
+                padding: 15px;
+            }
+
+            .activity {
+                font-size: 16px;
+            }
+
+            .page-indicator {
+                right: 15px;
+            }
+        }
+
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(16, 24, 39, 0.8);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #4facfe, #00f2fe);
+            border-radius: 10px;
+        }
+
+        /* 科技感装饰元素 */
+        .tech-element {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .tech-element-1 {
+            top: 10%;
+            left: 5%;
+            width: 200px;
+            height: 200px;
+            border: 2px solid #4facfe;
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        .tech-element-2 {
+            bottom: 10%;
+            right: 5%;
+            width: 150px;
+            height: 150px;
+            border: 2px solid #00f2fe;
+            border-radius: 50%;
+            animation: rotateReverse 15s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotateReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        /* 页面标题动画 */
+        .section-title {
+            font-size: 42px;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #4facfe, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(79, 172, 254, 0.5);
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 22px;
+            font-weight: 300;
+            margin-bottom: 10px;
+            color: #a0aec0;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .section-location {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: rgba(64, 156, 255, 0.1);
+            border-radius: 30px;
+            font-size: 16px;
+            border: 1px solid rgba(64, 156, 255, 0.3);
+        }
+
+        /* 上午/下午分隔标题 */
+        .time-period {
+            font-size: 24px;
+            color: #00f2fe;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(64, 156, 255, 0.3);
+            text-shadow: 0 0 5px rgba(0, 242, 254, 0.5);
+        }
+        body{
+            background-image: url("back.gif");
+        }
+        
+        /* 添加音乐图标样式 */
+        .music-icon {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: rotate 3s linear infinite;
+            animation-play-state: paused;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+        }
+        
+        .music-icon img {
+            width: 30px;
+            height: 30px;
+        }
+        
+        .music-icon.paused {
+            animation-play-state: paused;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+<!-- 添加音频元素 -->
+<audio id="backgroundMusic" loop>
+    <source src="0000019.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 将图标移到这里并添加类名 -->
+<div class="music-icon paused" id="musicIcon">
+    <img src="./musicIcon.png" alt="" srcset="">
+</div>
+
+<div class="container">
+<section id="cover">
+    <div class="grid-bg"></div>
+    <div class="tech-element tech-element-1"></div>
+    <div class="tech-element tech-element-2"></div>
+
+    <div class="page-content" style="background: transparent; box-shadow: none; border: none; display: flex; justify-content: center; align-items: center; text-align: center;">
+        <div>
+            <h1 class="section-title">绿色核能·核技术应用高质量发展交流会</h1>
+            <div class="section-subtitle">详细议程安排</div>
+            <div class="date" style="font-size: 24px; color: #00f2fe; margin: 20px 0;">2025年10月22日 - 25日</div>
+            <div class="section-location"><i class="fas fa-map-marker-alt"></i> 威海 · 蓝海御华大饭店</div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator" onclick="scrollToNextSection('cover')">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- 10月22日 -->
+<section id="day1">
+    <div class="grid-bg"></div>
+    <div class="tech-element tech-element-1"></div>
+    <div class="tech-element tech-element-2"></div>
+
+    <div class="page-content">
+        <div class="page-title">
+            <h2>10月22日（星期三）</h2>
+            <div class="date">报到日</div>
+        </div>
+
+        <div class="agenda-list">
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 12:00-22:00</div>
+                <div class="activity">会议报到</div>
+                <div class="position"><i class="fas fa-map-pin"></i> 蓝海御华大饭店大堂</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator" onclick="scrollToNextSection('day1')">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- 10月23日 -->
+<section id="day2">
+    <div class="grid-bg"></div>
+    <div class="tech-element tech-element-1"></div>
+    <div class="tech-element tech-element-2"></div>
+
+    <div class="page-content">
+        <div class="page-title">
+            <h2>10月23日（星期四）</h2>
+            <div class="date">主会议日</div>
+        </div>
+
+        <div class="agenda-list">
+            <div class="time-period">上午</div>
+
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 08:30-08:35</div>
+                <div class="activity">宣布交流会开幕，介绍参会嘉宾</div>
+                <div class="speaker"><i class="fas fa-user"></i> 高克立</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中国核学会副秘书长</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 08:35-08:40</div>
+                <div class="activity">致开幕词</div>
+                <div class="speaker"><i class="fas fa-user"></i> 王寿君</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中国核学会理事长</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 08:40-08:45</div>
+                <div class="activity">致欢迎词</div>
+                <div class="speaker"><i class="fas fa-user"></i> 威海市领导</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 08:45-08:50</div>
+                <div class="activity">致贺词</div>
+                <div class="speaker"><i class="fas fa-user"></i> 特邀嘉宾</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 08:50-09:05</div>
+                <div class="activity">合影、茶歇</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 09:05-09:35</div>
+                <div class="activity">题目待定</div>
+                <div class="speaker"><i class="fas fa-user"></i> 彭先觉</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中国工程院院士</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 09:35-10:00</div>
+                <div class="activity">题目待定</div>
+                <div class="speaker"><i class="fas fa-user"></i> 黄潜</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中核核电运行管理有限公司董事长</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 10:00-10:25</div>
+                <div class="activity">加强核安全基础研究，实现核电软件自主可控</div>
+                <div class="speaker"><i class="fas fa-user"></i> 刘福东</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 生态环境部核与辐射安全中心首席专家</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 10:25-10:50</div>
+                <div class="activity"><span class="mark">题目待定</span></div>
+                <div class="speaker"><i class="fas fa-user"></i> <span class="mark">待定</span></div>
+                <div class="position"><i class="fas fa-briefcase"></i> <span class="mark">中国广核集团有限公司或国家电力投资集团有限公司</span></div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 10:50-11:15</div>
+                <div class="activity"><span class="mark">高温气冷堆相关报告</span></div>
+                <div class="speaker"><i class="fas fa-user"></i> <span class="mark">待定</span></div>
+                <div class="position"><i class="fas fa-briefcase"></i> <span class="mark">中国华能集团有限公司</span></div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 11:15-11:40</div>
+                <div class="activity">高通量堆相关报告</div>
+                <div class="speaker"><i class="fas fa-user"></i> 石磊</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 清华大学核能与新能源技术研究院院长</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 11:40-12:05</div>
+                <div class="activity">核燃料组件高能X射线无损检测装置</div>
+                <div class="speaker"><i class="fas fa-user"></i> 王国宝</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中核集团首席科学家</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 12:05-13:00</div>
+                <div class="activity">自助午餐</div>
+            </div>
+
+            <div class="time-period">下午</div>
+
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 13:30-13:55</div>
+                <div class="activity">基于强流质子加速器产生靶向α同位素225Ac的发展及其挑战</div>
+                <div class="speaker"><i class="fas fa-user"></i> 秦芝</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 兰州近代物理研究所二级研究员</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 13:55-14:20</div>
+                <div class="activity">核技术在工业检测与材料改性中的创新应用</div>
+                <div class="speaker"><i class="fas fa-user"></i> 刘彦均</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中广核达胜加速器公司董事长</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 14:20-14:45</div>
+                <div class="activity">伽玛光子对撞机及其产业化应用</div>
+                <div class="speaker"><i class="fas fa-user"></i> 黄永盛</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中山大学理学院常务副院长</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 15:10-15:35</div>
+                <div class="activity">核工业耐辐照智能装备的发展与应用</div>
+                <div class="speaker"><i class="fas fa-user"></i> 吴建华</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中国原子能科学研究院安全所研究员</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 15:35-15:50</div>
+                <div class="activity">茶歇</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 15:50-16:15</div>
+                <div class="activity">稳定同位素在食品真实性溯源的研究进展</div>
+                <div class="speaker"><i class="fas fa-user"></i> 赵燕</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中国农业科学院研究员</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 16:15-16:40</div>
+                <div class="activity">基于国产仪器设备的核检测技术进展与实践</div>
+                <div class="speaker"><i class="fas fa-user"></i> 郭冬发</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 核工业北京地质研究院正高级工程师</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 16:40-17:05</div>
+                <div class="activity">磁质谱仪研制进展</div>
+                <div class="speaker"><i class="fas fa-user"></i> 李志明</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 西北核技术研究院研究员</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 17:05-17:30</div>
+                <div class="activity">热等离子体技术在核环保和低碳制氢领域的应用研究</div>
+                <div class="speaker"><i class="fas fa-user"></i> 李阳芳</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 核工业西南物理研究院研究员</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 17:30-17:55</div>
+                <div class="activity">食品辐照加工技术研究进展</div>
+                <div class="speaker"><i class="fas fa-user"></i> 邢福国</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中国农业科学院研究员</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 17:55-19:30</div>
+                <div class="activity">自助晚餐</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator" onclick="scrollToNextSection('day2')">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- 10月24日 -->
+<section id="day3">
+    <div class="grid-bg"></div>
+    <div class="tech-element tech-element-1"></div>
+    <div class="tech-element tech-element-2"></div>
+
+    <div class="page-content">
+        <div class="page-title">
+            <h2>10月24日（星期五）</h2>
+            <div class="date">博览会与分论坛</div>
+        </div>
+
+        <div class="agenda-list">
+            <div class="time-period">上午</div>
+
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 09:30-09:45</div>
+                <div class="activity">《"绿色核能·核技术应用"（威海）博览会开幕式》</div>
+                <div class="speaker"><i class="fas fa-user"></i> 高克立</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中国核学会副秘书长</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 09:45-10:00</div>
+                <div class="activity">核技术应用产业项目签约仪式</div>
+                <div class="speaker"><i class="fas fa-user"></i> 李金英</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中国核学会应用技术研究院院长</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 10:00-10:20</div>
+                <div class="activity">文创大赛颁奖</div>
+                <div class="speaker"><i class="fas fa-user"></i> 李金凤</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中国原子能科学研究院研究员</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 10:20-11:00</div>
+                <div class="activity">巡展</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 11:30-12:30</div>
+                <div class="activity">自助午餐（威海蓝海御华大饭店）</div>
+            </div>
+
+            <div class="time-period">下午</div>
+
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 13:30-13:55</div>
+                <div class="activity">网衣清理机器人在冷源拦截网的应用</div>
+                <div class="speaker"><i class="fas fa-user"></i> 刘洋</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 青岛太平洋水下科技工程有限公司经理、工程师</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 13:55-14:20</div>
+                <div class="activity">分论坛报告</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 14:20-14:45</div>
+                <div class="activity">分论坛报告</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 15:10-15:35</div>
+                <div class="activity">分论坛报告</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 15:35-16:00</div>
+                <div class="activity">分论坛报告</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 16:00-16:15</div>
+                <div class="activity">茶歇</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 16:15-16:40</div>
+                <div class="activity">分论坛报告</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 16:40-17:05</div>
+                <div class="activity">分论坛报告</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 17:05-17:30</div>
+                <div class="activity">分论坛报告</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 17:30-17:55</div>
+                <div class="activity">分论坛报告</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 17:55-18:20</div>
+                <div class="activity">分论坛报告</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 18:20-19:20</div>
+                <div class="activity">自助晚餐</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator" onclick="scrollToNextSection('day3')">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- 10月25日 -->
+<section id="day4">
+    <div class="grid-bg"></div>
+    <div class="tech-element tech-element-1"></div>
+    <div class="tech-element tech-element-2"></div>
+
+    <div class="page-content">
+        <div class="page-title">
+            <h2>10月25日（星期六）</h2>
+            <div class="date">医学物理师体系建设论坛</div>
+        </div>
+
+        <div class="agenda-list">
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 08:30-08:40</div>
+                <div class="activity">领导讲话</div>
+                <div class="speaker"><i class="fas fa-user"></i> 高克立（中国核学会副秘书长）、何作祥（清华大学长庚医院主任医师）</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 08:40-09:05</div>
+                <div class="activity">香港医学物理师体系</div>
+                <div class="speaker"><i class="fas fa-user"></i> 蔡璟</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 香港理工大学教授</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 09:05-09:30</div>
+                <div class="activity">从临床角度论医学物理师作用</div>
+                <div class="speaker"><i class="fas fa-user"></i> 何作祥</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 清华大学长庚医院主任医师</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 09:30-09:55</div>
+                <div class="activity">医学物理师教育培养与认证</div>
+                <div class="speaker"><i class="fas fa-user"></i> 杨瑞杰</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 北京大学第三医院研究员</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 09:55-10:20</div>
+                <div class="activity">南华大学医学物理师培养</div>
+                <div class="speaker"><i class="fas fa-user"></i> 龚学余</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 南华大学教授</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 10:20-10:35</div>
+                <div class="activity">茶歇</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 10:35-11:00</div>
+                <div class="activity">我国核医学物理的现状与发展</div>
+                <div class="speaker"><i class="fas fa-user"></i> 耿建华</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中国医学科学院肿瘤医院研究员</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 11:00-11:25</div>
+                <div class="activity">助推我国医学物理体系建设</div>
+                <div class="speaker"><i class="fas fa-user"></i> 杨骏鹏</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 中国核学会专项部部长</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 11:25-11:50</div>
+                <div class="activity">核医疗中质量控制技术进展</div>
+                <div class="speaker"><i class="fas fa-user"></i> 屈卫卫</div>
+                <div class="position"><i class="fas fa-briefcase"></i> 苏州大学副教授</div>
+            </div>
+            <div class="agenda-item">
+                <div class="time"><i class="far fa-clock"></i> 12:00-13:00</div>
+                <div class="activity">自助午餐</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator hidden">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- 页面指示器 -->
+<div class="page-indicator">
+    <div class="page-dot active" data-date="封面" data-target="cover"></div>
+    <div class="page-dot" data-date="10月22日" data-target="day1"></div>
+    <div class="page-dot" data-date="10月23日" data-target="day2"></div>
+    <div class="page-dot" data-date="10月24日" data-target="day3"></div>
+    <div class="page-dot" data-date="10月25日" data-target="day4"></div>
+</div>
+
+<script>
+    // 滚动到指定部分
+    function scrollToSection(sectionId) {
+        document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        updatePageIndicator(sectionId);
+    }
+
+    // 滚动到下一节
+    function scrollToNextSection(currentSectionId) {
+        let nextSectionId = '';
+
+        if (currentSectionId === 'cover') nextSectionId = 'day1';
+        else if (currentSectionId === 'day1') nextSectionId = 'day2';
+        else if (currentSectionId === 'day2') nextSectionId = 'day3';
+        else if (currentSectionId === 'day3') nextSectionId = 'day4';
+        else return; // 最后一节
+
+        scrollToSection(nextSectionId);
+    }
+
+    // 更新页面指示器
+    function updatePageIndicator(sectionId) {
+        const pageDots = document.querySelectorAll('.page-dot');
+
+        pageDots.forEach(dot => {
+            dot.classList.remove('active');
+            if (dot.getAttribute('data-target') === sectionId) {
+                dot.classList.add('active');
+            }
+        });
+    }
+
+    // 监听滚动事件，更新页面指示器
+    const container = document.querySelector('.container');
+    const sections = document.querySelectorAll('section');
+    const pageDots = document.querySelectorAll('.page-dot');
+    const scrollIndicators = document.querySelectorAll('.scroll-indicator');
+    container.addEventListener('scroll', () => {
+        let currentSection = '';
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+
+            if (container.scrollTop >= sectionTop - sectionHeight / 3) {
+                currentSection = section.getAttribute('id');
+            }
+        });
+
+        // 更新页面指示器
+        updatePageIndicator(currentSection);
+
+        // 隐藏最后一页的指示器
+        if (currentSection === 'day4') {
+            scrollIndicators.forEach(indicator => {
+                if (indicator.parentElement.id === 'day4') {
+                    indicator.classList.add('hidden');
+                }
+            });
+        } else {
+            scrollIndicators.forEach(indicator => {
+                indicator.classList.remove('hidden');
+            });
+        }
+    });
+
+    // 获取当前显示的页面
+    function getCurrentSection() {
+        let currentSection = '';
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+
+            if (container.scrollTop >= sectionTop - sectionHeight / 3) {
+                currentSection = section.getAttribute('id');
+            }
+        });
+
+        return currentSection;
+    }
+
+    // 为页面指示器添加点击事件
+    pageDots.forEach(dot => {
+        dot.addEventListener('click', function() {
+            const target = this.getAttribute('data-target');
+            scrollToSection(target);
+        });
+    });
+
+    // 添加鼠标移动效果
+    document.addEventListener('mousemove', function(e) {
+        const gridBgs = document.querySelectorAll('.grid-bg');
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+
+        gridBgs.forEach(bg => {
+            bg.style.transform = `translate(${x * 20}px, ${y * 20}px)`;
+        });
+    });
+
+    // 页面加载完成后自动播放音乐
+    window.addEventListener('DOMContentLoaded', function() {
+        const audio = document.getElementById('backgroundMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        
+        // 确保元素存在再添加事件监听器
+        if (musicIcon && audio) {
+            // 添加点击事件监听器
+            let isPlaying = false; // 初始状态为未播放
+            musicIcon.addEventListener('click', function() {
+                isPlaying = !isPlaying;
+                if (isPlaying) {
+                    this.classList.remove('paused');
+                    audio.play().catch(function(error) {
+                        console.log("播放失败: ", error);
+                    });
+                } else {
+                    this.classList.add('paused');
+                    audio.pause();
+                }
+            });
+            
+            // 初始状态添加暂停类，图标不旋转
+            musicIcon.classList.add('paused');
+        }
+    });
+
+    // 添加键盘导航
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+
+            const currentSectionId = getCurrentSection();
+            let targetSectionId = '';
+
+            if (e.key === 'ArrowDown') {
+                if (currentSectionId === 'cover') targetSectionId = 'day1';
+                else if (currentSectionId === 'day1') targetSectionId = 'day2';
+                else if (currentSectionId === 'day2') targetSectionId = 'day3';
+                else if (currentSectionId === 'day3') targetSectionId = 'day4';
+                else targetSectionId = 'day4';
+            } else if (e.key === 'ArrowUp') {
+                if (currentSectionId === 'day4') targetSectionId = 'day3';
+                else if (currentSectionId === 'day3') targetSectionId = 'day2';
+                else if (currentSectionId === 'day2') targetSectionId = 'day1';
+                else if (currentSectionId === 'day1') targetSectionId = 'cover';
+                else targetSectionId = 'cover';
+            }
+
+            if (targetSectionId) {
+                scrollToSection(targetSectionId);
+            }
+        }
+    });
+
+</script>
+</div>
+</body>
+</html>
